@@ -446,8 +446,6 @@
     {
         function check_status_truck($status)
         {
-
-            $state                           = new \stdClass();
             $state                           = new \stdClass();
             $state->api_polygon_color        = env('MAP_GEOFENCE_COLOR_CREATE');
             $state->api_polygon_color_border = env('MAP_GEOFENCE_COLOR_BORDER');
@@ -740,7 +738,7 @@
         function strToHex($string)
         {
             $hex = '';
-            for($i = 0; $i < strlen($string); $i++)
+            for($i = 0, $iMax = strlen($string); $i < $iMax; $i++)
             {
                 $hex .= dechex(ord($string[$i]));
             }
