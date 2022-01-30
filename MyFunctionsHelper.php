@@ -342,8 +342,12 @@
     if(!function_exists('ConvertToCircle'))
     {
 
-        function ConvertToCircle($latitude, $longitude, $radio = 300, $up = 1)
+        function ConvertToCircle($latitude = NULL, $longitude = NULL, $radio = 300, $up = 1)
         {
+            if(is_null($latitude) || is_null($longitude))
+            {
+                return;
+            }
             /// convert coordinates to radians
             $lat1  = deg2rad($latitude);
             $long1 = deg2rad($longitude);
@@ -910,17 +914,6 @@
         }
     }
 
-
-    if(!function_exists('diffDate'))
-    {
-        function diffDate($fecha_i, $fecha_f)
-        {
-            $fecha_one = new DateTime($fecha_i);
-            $fecha_two = new DateTime($fecha_f);
-            return $fecha_one->diff($fecha_two);
-        }
-    }
-
     if(!function_exists('diffMinutes'))
     {
         function diffMinutes($fecha_i, $fecha_f)
@@ -946,6 +939,7 @@
         }
     }
 
+
     if(!function_exists('odometerConvert'))
     {
         function odometerConvert($mts = "")
@@ -964,6 +958,7 @@
     {
         function georeferenceBy($id)
         {
+            $txt = "";
             $msg = [
                 0 => "Ninguno",
                 1 => "Ficha de Obra",
@@ -972,7 +967,8 @@
                 4 => "App a Bordo",
             ];
 
-            return $msg[$id];
+            $txt = $msg[$id] ?? "S/I";
+            return $txt;
         }
     }
 
@@ -982,26 +978,4 @@
         {
             return str_replace(" ", "_", str_replace(":", "-", $name));
         }
-    }
-
-    if(!function_exists("operatorMobil"))
-    {
-        function operatorMobil($operator = NULL)
-        {
-            $name = "S/I";
-            if($operator == '73001')
-            {
-                $name = "ENTEL";
-            }
-            elseif($operator == '73002')
-            {
-                $name = "MOVISTAR";
-            }
-            elseif($operator == '73003')
-            {
-                $name = "CLARO";
-            }
-            return $name;
-        }
-
     }
