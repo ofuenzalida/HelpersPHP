@@ -8,10 +8,10 @@
 
     namespace App\Helpers;
 
-    use Monolog\Logger;
+    use Monolog\Formatter\LineFormatter;
     use Monolog\Handler\HandlerInterface;
     use Monolog\Handler\StreamHandler;
-    use Monolog\Formatter\LineFormatter;
+    use Monolog\Logger;
 
     /**
      * Class LogToChannels
