@@ -912,6 +912,7 @@
         }
     }
 
+
     if(!function_exists('diffMinutes'))
     {
         function diffMinutes($fecha_i, $fecha_f)
