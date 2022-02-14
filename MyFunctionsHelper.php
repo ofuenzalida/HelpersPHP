@@ -634,11 +634,11 @@
                 $latitudeMinutes  = round($latitudeDecimal * 60, $_precision);
                 $longitudeMinutes = round($longitudeDecimal * 60, $_precision);
 
-                $latitudeSeconds  = (isset(explode(".", $latitudeMinutes)[1]) ? explode(".", $latitudeMinutes)[1] : '');
-                $longitudeSeconds = (isset(explode(".", $longitudeMinutes)[1]) ? explode(".", $longitudeMinutes)[1] : '');
+                $latitudeSeconds  = ((explode(".", $latitudeMinutes)[1]) ?? '');
+                $longitudeSeconds = ((explode(".", $longitudeMinutes)[1]) ?? '');
 
-                $latitudeMinutes  = (isset(explode(".", $latitudeMinutes)[0]) ? explode(".", $latitudeMinutes)[0] : '');
-                $longitudeMinutes = (isset(explode(".", $longitudeMinutes)[0]) ? explode(".", $longitudeMinutes)[0] : '');
+                $latitudeMinutes  = (explode(".", $latitudeMinutes)[0] ?? '');
+                $longitudeMinutes = ((explode(".", $longitudeMinutes)[0]) ?? '');
 
                 if(strlen($latitudeInDegrees) < 2)
                 {
